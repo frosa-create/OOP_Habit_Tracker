@@ -48,8 +48,7 @@ class HabitStorage(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def load_entried(self, habit_name: str) -> list[datetime]:
+    def load_entries(self, habit_name: str) -> list[datetime]:
         """Load and return all completion timestamps for a habit."""
         raise NotImplementedError
 
-        
