@@ -62,39 +62,43 @@ class Habit:
 # of exposing raw attribute assignment.
 
 
-@property
-def name(self) -> str:
-    return self._name
+    @property
+    def name(self) -> str:
+        return self._name
 
-@property
-def periodicity(self) -> Periodicity:
-    return self._periodicity
+    @property
+    def periodicity(self) -> Periodicity:
+        return self._periodicity
 
-@property
-def creation_date(self) -> datetime:
-    return self._creation_date
+    @property
+    def creation_date(self) -> datetime:
+        return self._creation_date
 
 
-def __repr__(self) -> str:
-    # __repr__ is for debugging
-    return (f"Habit(name={self._name!r}, "
-            f"periodicity={self._periodicity!r}, "
-            f"creation_date={self._creation_date.isoformat()!r}")
+    def __repr__(self) -> str:
+        # __repr__ is for debugging
+        return (f"Habit(name={self._name!r}, "
+                f"periodicity={self._periodicity!r}, "
+                f"creation_date={self._creation_date.isoformat()!r}")
 
-def __eq__(self, other) -> bool:
+    def __eq__(self, other) -> bool:
+        # Two habits are "the same" if name and periodicity match
+        # creation date is excluded: two habits created at different
+        # times but with the same name/periodicity should be treated
+        # as duplicates, not distinct habits.)
     # Two habits are "the same" if name and periodicity match
     # creation date is excluded: two habits created at different
     # times but with the same name/periodicity should be treated
     # as duplicates, not distinct habits.)
-    if not isinstance(other, Habit):
-        return NotImplemented
-    return (self._name == other._name and 
-            self._periodicity == other._periodicity)
+        if not isinstance(other, Habit):
+            return NotImplemented
+        return (self._name == other._name and 
+                self._periodicity == other._periodicity)
 
-def __hash__(self) -> int:
+    def __hash__(self) -> int:
     # Needed because we defined __eq__, and lets Habit objects be used 
     # in sets/dicts with equality consistently
-    return hash((self._name, self._periodicity))
+        return hash((self._name, self._periodicity))
 
     
 
