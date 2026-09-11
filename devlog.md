@@ -18,4 +18,11 @@
 
 ## 8/9/2026 - Session 3
 
+- Created SQLiteHabitStorage implementation
+- Added comprehensive tests for SQLite storage interface and implementation
+- Added cascading delete functionality
+- Fixed Bug in the delete_habit parameter (had used delete_habits instead)
+- Fixed bug in load_entries method (was using wrong parameter order)
+- All tests passing
+
 
