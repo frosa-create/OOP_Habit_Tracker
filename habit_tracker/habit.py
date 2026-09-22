@@ -22,7 +22,6 @@ class Periodicity(Enum):
 
     DAILY = "daily"
     WEEKLY = "weekly"
-    MONTHLY = "monthly"
 
 
 class Habit:
