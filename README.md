@@ -29,7 +29,7 @@ habit_tracker/
     sqlite_storage.py     SQLiteHabitStorage implementation
     tracker.py           HabitTracker coordinator (dependency injection)
     analytics.py          Pure functions: streaks, completion/failure rate
-    cli.py               argparse-based CLI, thin — no business logic
+    cli.py               argparse-based CLI, thin w/ no business logic
     seed.py               Populates the DB with 5 example habits + 4 weeks of history
 tests/
     test_habit.py
@@ -43,7 +43,7 @@ requirements.txt
 ## Requirements
 
 - Python 3.10+ (uses `list[...]` built-in generics and `datetime.fromisoformat`)
-- No external services — SQLite is part of the Python standard library
+- No external services, SQLite is part of the Python standard library
 
 ## Installation
 
