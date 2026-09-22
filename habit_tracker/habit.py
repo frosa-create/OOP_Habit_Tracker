@@ -78,7 +78,7 @@ class Habit:
         # __repr__ is for debugging
         return (f"Habit(name={self._name!r}, "
                 f"periodicity={self._periodicity!r}, "
-                f"creation_date={self._creation_date.isoformat()!r}")
+                f"creation_date={self._creation_date.isoformat()!r})")
 
     def __eq__(self, other) -> bool:
         # Two habits are "the same" if name and periodicity match
